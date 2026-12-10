@@ -1,204 +1,389 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="p:domain_verify" content="1065a0e4736aa1adbf406702f5cc1561"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUPLITER — Providing Online Non-Downloadable Articles</title>
 
-<meta name="p:domain_verify" content="1065a0e4736aa1adbf406702f5cc1561"/>
-  
-<meta charset="UTF-8">
-<title>Dupliter — Temporal Anchoring</title>
+  <!-- MathJax for LaTeX Equations -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<!-- MathJax for LaTeX Equation -->
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-<style>
-  body {
-    margin: 0;
-    background: black;
-    overflow: hidden;
-    color: #ffffff;
-    font-family: "Georgia", serif;
-    font-weight: 600;
-  }
-
-  /* --- ANIMATED STARFIELD --- */
-  #stars {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: black;
-    z-index: 0;
-  }
-
-  .star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: white;
-    opacity: 0.4;
-    border-radius: 50%;
-    animation: drift linear infinite;
-  }
-
-  @keyframes drift {
-    0% {
-      transform: translateY(0px) translateX(0px);
+  <style>
+    * {
+      box-sizing: border-box;
     }
-    100% {
-      transform: translateY(100vh) translateX(50px);
+
+    body {
+      margin: 0;
+      background: #000000;
+      color: #ffffff;
+      font-family: "Georgia", serif;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
-  }
 
-  /* --- CONTENT AREA --- */
-  #contentWrapper {
-    position: relative;
-    z-index: 5;
-    max-width: 880px;
-    padding: 40px 60px;
-    line-height: 1.6;
-    overflow: hidden;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+    /* --- ANIMATED STARFIELD --- */
+    #stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      z-index: 0;
+      pointer-events: none;
+    }
 
-  #container {
-    position: relative;
-    font-size: 18px;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    flex: 1;
-    overflow: hidden;
-  }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #ffffff;
+      opacity: 0.35;
+      border-radius: 50%;
+      animation: drift linear infinite;
+    }
 
-  /* --- LETTER EFFECTS --- */
-  .letter {
-    opacity: 0;
-    transition: opacity 1.8s ease;
-    display: inline;
-  }
+    @keyframes drift {
+      0% {
+        transform: translateY(0px) translateX(0px);
+      }
+      100% {
+        transform: translateY(100vh) translateX(50px);
+      }
+    }
 
-  .letter.visible {
-    opacity: 1;
-  }
+    /* --- MAIN LAYOUT --- */
+    .page-shell {
+      position: relative;
+      z-index: 5;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 28px 64px;
+    }
 
-  .letter.fading {
-    opacity: 0.25;
-  }
+    /* --- SERVICE MASTHEAD --- */
+    header.masthead {
+      border-bottom: 1px solid #333333;
+      padding-bottom: 22px;
+      margin-bottom: 30px;
+    }
 
-  /* --- EQUATION AT END --- */
-  .equation {
-    text-align: center;
-    margin: 20px 0 0 0;
-    font-size: 20px;
-    color: #ffffff;
-    opacity: 0;
-    transition: opacity 1.8s ease;
-  }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
 
-  .equation.visible {
-    opacity: 1;
-  }
+    .brand-title {
+      margin: 0;
+      font-size: 2.4rem;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: #ffffff;
+    }
 
-  h1 {
-    color: #ffffff;
-    margin-bottom: 30px;
-  }
-</style>
+    .brand-subtitle {
+      font-size: 0.95rem;
+      color: #b8c4d4;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .service-statement {
+      margin: 12px 0 18px;
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      font-weight: 400;
+    }
+
+    nav.primary-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+
+    nav.primary-nav a {
+      color: #7dd3fc;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    nav.primary-nav a:hover {
+      border-bottom-color: #7dd3fc;
+    }
+
+    /* --- SECTION HEADINGS --- */
+    .section-heading {
+      font-size: 1.35rem;
+      margin: 0 0 8px;
+      color: #ffffff;
+      border-left: 3px solid #7dd3fc;
+      padding-left: 12px;
+    }
+
+    .section-intro {
+      margin: 0 0 22px;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      font-weight: 400;
+    }
+
+    /* --- ARTICLE INDEX CARDS --- */
+    .article-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .article-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid #2d3748;
+      border-radius: 6px;
+      padding: 20px 24px;
+    }
+
+    .article-meta {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .article-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+
+    .article-card h3 a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .article-card h3 a:hover {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    .article-summary {
+      margin: 0 0 14px;
+      color: #d1d5db;
+      font-size: 0.98rem;
+      font-weight: 400;
+    }
+
+    .read-link {
+      display: inline-block;
+      color: #7dd3fc;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #38bdf8;
+      padding: 6px 14px;
+      border-radius: 4px;
+    }
+
+    .read-link:hover {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    /* --- FEATURED ON-SITE ARTICLE SECTION --- */
+    section.featured-reader {
+      background: rgba(10, 15, 28, 0.9);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 26px 28px;
+      margin-bottom: 36px;
+    }
+
+    .featured-reader h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      color: #ffffff;
+    }
+
+    .featured-reader p {
+      color: #e5e7eb;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .equation {
+      text-align: center;
+      margin: 24px 0 8px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 4px;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    /* --- FOOTER --- */
+    footer.site-footer {
+      border-top: 1px solid #333333;
+      padding-top: 18px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
 </head>
 <body>
 
 <div id="stars"></div>
 
-<div id="contentWrapper">
+<div class="page-shell">
 
-<h1>Dupliter</h1>
+  <!-- PROMINENT SERVICE MASTHEAD -->
+  <header class="masthead">
+    <div class="brand-row">
+      <h1 class="brand-title">DUPLITER</h1>
+      <span class="brand-subtitle">Providing Online Non-Downloadable Articles</span>
+    </div>
+    <p class="service-statement">
+      DUPLITER provides online non-downloadable articles on temporal theory, dual referential structures, and conceptual inquiry.
+    </p>
+    <nav class="primary-nav" aria-label="Primary Navigation">
+      <a href="#articles">Articles Index</a>
+      <a href="articles/temporal-anchoring-foundations.html">1. Temporal Anchoring</a>
+      <a href="articles/dual-referential-structures.html">2. Dual Referential Structures</a>
+      <a href="articles/relativistic-kinetic-energy-scaling.html">3. Relativistic Scaling</a>
+      <a href="articles/etymological-provenance-1999.html">4. Provenance (1999–2026)</a>
+    </nav>
+  </header>
 
-<div id="container"></div>
+  <!-- MULTI-ARTICLE DIRECTORY WITH DIRECT SUBPAGE LINKS -->
+  <main>
+    <section id="articles" aria-labelledby="articles-heading">
+      <h2 id="articles-heading" class="section-heading">Online Non-Downloadable Articles Index</h2>
+      <p class="section-intro">
+        Open any article below to read the full online non-downloadable article directly on DUPLITER.
+      </p>
 
-<div class="equation">
-  <!-- LaTeX for Dupliter Equation -->
-  $$\frac{KE_{rel}}{KE_{classical}} =
-    2 \cdot \frac{\left(\frac{1}{\sqrt{1 - v^2/c^2}} - 1\right)}
-    {v^2/c^2}$$
-</div>
+      <div class="article-grid">
+
+        <article class="article-card">
+          <div class="article-meta">Temporal Theory &bull; Online Non-Downloadable Article &bull; Vol. 1, No. 1</div>
+          <h3>
+            <a href="articles/temporal-anchoring-foundations.html">
+              Foundations of Temporal Anchoring and Nonlinear Displacement
+            </a>
+          </h3>
+          <p class="article-summary">
+            An introductory examination of speculative temporal anchoring, galactic halo dark matter potential energy, and gravitational mediation across nonlinear timelines.
+          </p>
+          <a class="read-link" href="articles/temporal-anchoring-foundations.html">
+            Read Online Article &rarr;
+          </a>
+        </article>
+
+        <article class="article-card">
+          <div class="article-meta">Conceptual Schema &bull; Online Non-Downloadable Article &bull; Vol. 1, No. 2</div>
+          <h3>
+            <a href="articles/dual-referential-structures.html">
+              Conceptual Schema for Dual Referential Structures (Referentia Bifaria)
+            </a>
+          </h3>
+          <p class="article-summary">
+            Formalizing paired reference frames in conceptual theory, examining how dual indexing models state persistence across shifting temporal coordinates.
+          </p>
+          <a class="read-link" href="articles/dual-referential-structures.html">
+            Read Online Article &rarr;
+          </a>
+        </article>
+
+        <article class="article-card">
+          <div class="article-meta">Relativistic Scaling &bull; Online Non-Downloadable Article &bull; Vol. 1, No. 3</div>
+          <h3>
+            <a href="articles/relativistic-kinetic-energy-scaling.html">
+              Temporal Anchoring via Relativistic Kinetic Energy Scaling
+            </a>
+          </h3>
+          <p class="article-summary">
+            Evaluating the ratio of relativistic to classical kinetic energy at cosmic velocities and its conceptual interpretation within temporal anchoring models.
+          </p>
+          <a class="read-link" href="articles/relativistic-kinetic-energy-scaling.html">
+            Read Online Article &rarr;
+          </a>
+        </article>
+
+        <article class="article-card">
+          <div class="article-meta">Conceptual History &bull; Online Non-Downloadable Article &bull; Vol. 1, No. 4</div>
+          <h3>
+            <a href="articles/etymological-provenance-1999.html">
+              Etymological &amp; Conceptual Provenance of Dual-Frame Inquiry (1999–2026)
+            </a>
+          </h3>
+          <p class="article-summary">
+            Tracing the semantic roots of paired-state nomenclature and the development of conceptual temporal modeling from 1999 onward.
+          </p>
+          <a class="read-link" href="articles/etymological-provenance-1999.html">
+            Read Online Article &rarr;
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- FEATURED OVERVIEW SECTION -->
+    <section id="featured-article" class="featured-reader">
+      <div class="article-meta">Featured Online Article &bull; Temporal Theory &bull; Vol. 1, No. 1</div>
+      <h2>Foundations of Temporal Anchoring and Nonlinear Displacement</h2>
+      <p>
+        This framework explores speculative mechanisms for stabilizing nonlinear temporal displacement through gravitational interactions with a theoretical paired mass anchor. The hypothesis posits that temporal displacement becomes conceptually coherent when dark matter potential energy in galactic halo outskirts is accounted for alongside the Milky Way's large-scale motion.
+      </p>
+      <p>
+        While the Milky Way experiences minute local accelerations from stellar density and dark matter distributions, the galaxy also moves through space at high velocity under large-scale gravitational attractions such as the Great Attractor and Shapley Supercluster. Within this model, higher cosmic velocity regimes define the boundary conditions for temporal anchoring.
+      </p>
+      <p>
+        <a class="read-link" href="articles/temporal-anchoring-foundations.html">Open Full Online Article &rarr;</a>
+      </p>
+      <div class="equation">
+        $$\frac{KE_{rel}}{KE_{classical}} = 2 \cdot \frac{\left(\frac{1}{\sqrt{1 - v^2/c^2}} - 1\right)}{v^2/c^2}$$
+      </div>
+    </section>
+
+    <!-- ARCHIVE & SERVICE INFO -->
+    <section id="archive" aria-labelledby="archive-heading">
+      <h2 id="archive-heading" class="section-heading">Online Article Service Directory</h2>
+      <p class="section-intro">
+        All articles published under DUPLITER are provided as online non-downloadable articles accessible directly in your browser at <strong>https://dupliter.com</strong>.
+      </p>
+    </section>
+  </main>
+
+  <footer id="about" class="site-footer">
+    <span><strong>DUPLITER</strong> &mdash; Providing Online Non-Downloadable Articles</span>
+    <span>Published by Ashlan L. Chidester &bull; Anacortes, WA &bull; https://dupliter.com</span>
+  </footer>
 
 </div>
 
 <script>
-/* --- ANIMATED STARFIELD --- */
-const starLayer = document.getElementById("stars");
-for (let i = 0; i < 90; i++) {
-  let s = document.createElement("div");
-  s.classList.add("star");
-  s.style.left = Math.random() * 100 + "%";
-  s.style.top = (Math.random() * 100 - 100) + "%";
-  s.style.opacity = (Math.random() * 0.6 + 0.2);
-  const duration = (Math.random() * 15 + 20) + "s";
-  s.style.animationDuration = duration;
-  s.style.animationDelay = (Math.random() * -20) + "s";
-  starLayer.appendChild(s);
-}
-
-/* --- DUPLITER TEXT WITH PROPER SPACING --- */
-const dupliterText = `What is the Dupliter?
-
-This Dupliter is a speculative framework for stabilizing nonlinear time travel through gravitational interactions with a theoretical duplicate of Jupiter. The hypothesis posits that temporal displacement becomes feasible when dark matter potential energy in galactic halo outskirts is harnessed, enabling the Milky Way's accelerated motion to generate spacetime distortions. The Dupliter, acting as a gravitational anchor, could mediate these effects, creating a gateway for traversing nonlinear timelines.
-
-Theory
-
-This hypothesis proposes that as our Milky Way experience tiny accelerations due to gravitational forces from dark matter and stellar density the galaxy as a whole is also moving through space at high speeds, influenced by gravitational attractions such as those from the Great Attractor and Shapley Supercluster. However, these motions are not "continuous acceleration" in the sense of speeding up indefinitely; they are governed by gravitational dynamics.
-
-The Dupliter suggests that time travel could become feasible only after the dark matter potential energy in halo outskirts to attain a higher cosmic velocity, explaining why humanity has yet to achieve temporal displacement.
-
-The Dupliter Equation Interpretation
-
-The Dupliter equation is the textbook formula for comparing relativistic kinetic energy and, as of yet, contains no parameters related to dark matter, gravity, or Jupiter.
-`;
-
-/* --- INIT LETTER SPANS --- */
-const container = document.getElementById("container");
-let letters = [];
-
-dupliterText.split("").forEach(c => {
-  let span = document.createElement("span");
-  span.textContent = c;
-  span.classList.add("letter");
-  container.appendChild(span);
-  letters.push(span);
-});
-
-/* --- TEXT REVEAL ANIMATION --- */
-let idx = 0;
-const revealSpeed = 55;
-
-function animateText() {
-  if (idx >= letters.length) {
-    /* reveal equation after text is done */
-    const eqElement = document.querySelector(".equation");
-    eqElement.classList.add("visible");
-    
-    /* loop after a pause */
-    setTimeout(() => {
-      letters.forEach(l => l.classList.remove("visible", "fading"));
-      const eqElement = document.querySelector(".equation");
-      eqElement.classList.remove("visible");
-      idx = 0;
-      animateText();
-    }, 3000);
-    return;
+  /* --- ANIMATED STARFIELD --- */
+  const starLayer = document.getElementById("stars");
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement("div");
+    s.classList.add("star");
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = (Math.random() * 100 - 100) + "%";
+    s.style.opacity = (Math.random() * 0.35 + 0.15);
+    const duration = (Math.random() * 15 + 20) + "s";
+    s.style.animationDuration = duration;
+    s.style.animationDelay = (Math.random() * -20) + "s";
+    starLayer.appendChild(s);
   }
-
-  letters[idx].classList.add("visible");
-
-  if (idx > 10) letters[idx - 10].classList.add("fading");
-
-  idx++;
-  setTimeout(animateText, revealSpeed);
-}
-
-animateText();
 </script>
 
 </body>
